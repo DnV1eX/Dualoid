@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dualoid</title>
+  <link rel="icon" href="favicon.png" type="image/png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: #000;
+      --corner: #c7c7c7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #fff;
+        --corner: #000;
+      }
+    }
+
+    html {
+      background: var(--corner);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: transparent;
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    #field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      shape-rendering: crispEdges;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(64rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 3rem;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .logo {
+      width: min(100%, calc(9rem * 117 / 37));
+      height: auto;
+    }
+
+    @media (prefers-color-scheme: light) {
+      .logo {
+        filter: invert(1);
+      }
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .media {
+      display: block;
+      width: min(100%, calc(500px * 2 / 3));
+      height: auto;
+      margin-inline: auto;
+      background: #000;
+    }
+
+    .copy p,
+    .faq p,
+    .policy p {
+      margin: 0 0 1rem;
+    }
+
+    .policy {
+      margin-top: 3rem;
+    }
+
+    .copy p:last-child,
+    .faq p:last-child,
+    .policy p:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .download .product,
+    .download .tagline,
+    .download .free {
+      margin: 0;
+    }
+
+    .download .product {
+      font-weight: 700;
+    }
+
+    .download .tagline {
+      margin-bottom: 1rem;
+    }
+
+    .offer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge {
+      display: block;
+      flex: 0 0 auto;
+      line-height: 0;
+    }
+
+    .badge img {
+      width: 244px;
+      height: 82px;
+    }
+
+    .platforms {
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .platforms li + li {
+      margin-top: 1.5em;
+    }
+
+    .platforms strong,
+    .platforms span {
+      display: block;
+    }
+
+    .faq h3 {
+      margin: 1.25rem 0 0.25rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .faq h3:first-of-type {
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    footer p {
+      margin: 0.75rem 0 0;
+    }
+
+    @media (max-width: 60rem) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      #about .shot {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg id="field" aria-hidden="true"></svg>
+  <div class="page">
+    <header id="top">
+      <h1><img class="logo" src="logo.png" alt="Dualoid"></h1>
+    </header>
+
+    <section id="download" class="split">
+      <video class="media" src="web-preview.mp4" autoplay muted loop playsinline controls aria-label="A recorded Dualoid match"></video>
+      <div class="download">
+        <h2>Download</h2>
+        <p class="product">Dualoid™ 1.0</p>
+        <p class="tagline">Arcade Territory Duel</p>
+        <div class="offer">
+          <a class="badge" href="https://apps.apple.com/app/dualoid/id6841375683">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us">
+              <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="244" height="82">
+            </picture>
+          </a>
+          <p class="free">Free. No ads.</p>
+        </div>
+        <ul class="platforms">
+          <li><strong>iPhone</strong><span>Requires iOS&nbsp;15.6 or later.</span></li>
+          <li><strong>iPad</strong><span>Requires iPadOS&nbsp;15.6 or later.</span></li>
+          <li><strong>Mac</strong><span>Requires macOS&nbsp;12.4 or later.</span></li>
+          <li><strong>Apple&nbsp;TV</strong><span>Requires tvOS&nbsp;15.6 or later.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="split">
+      <div class="copy">
+        <h2>About</h2>
+        <p>One field, two sides. White and black. Light and dark. Good and evil. Each side is out to take it all.</p>
+        <p>Dualoid is a new, gripping duel for territory. Your ball knocks the field's squares out. The other ball puts them back. Block, dominate, or be ahead when time runs out.</p>
+        <p>Play a bot, share the screen with a friend, or just zone out in the hypnotic screensaver.</p>
+        <p>No ads. Only a short breather between duels, with wild loading lines. Wait it out, or toss in a coin, like an arcade machine. Win coins by beating the bot and updating the day's records, or just change them at the counter. The duel starts either way.</p>
+        <p>Play on any iPhone, iPad, Mac, or Apple&nbsp;TV. Switch devices even mid-game. Pick the white or black side by switching the system appearance.</p>
+        <p>Made by a human, for humans.</p>
+      </div>
+      <img class="media shot" src="web-menu.png" width="500" height="1000" alt="Main menu over a match in progress">
+    </section>
+
+    <section id="faq" class="split">
+      <img class="media" src="web-rules.png" width="500" height="1000" alt="Rules over a match in progress">
+      <div class="faq">
+        <h2>FAQ</h2>
+        <h3>Do I need an account?</h3>
+        <p>No. There is no sign-in.</p>
+        <h3>Can I play with someone else?</h3>
+        <p>Yes, on one screen. Choose 2&nbsp;Players. Online multiplayer is planned for future updates. 1&nbsp;Player is a match against the bot.</p>
+        <h3>How does a match start?</h3>
+        <p>On the main menu, choose New Game, then 1&nbsp;Player or 2&nbsp;Players. Loading shows mock status messages and a short countdown. When the cooldown finishes, the match starts automatically. No purchase is required.</p>
+        <h3>How long is the cooldown?</h3>
+        <p>Playtime over the last&nbsp;hour determines the wait time. It starts at 5&nbsp;seconds and never exceeds one&nbsp;minute.</p>
+        <h3>What is Insert Coin?</h3>
+        <p>It spends one coin and skips the cooldown. Waiting out the countdown starts the match and spends nothing. With no coins left, Insert Coin opens the Change Coins menu.</p>
+        <h3>How do I get coins?</h3>
+        <p>In 1&nbsp;Player mode, a win that beats the high score or best time from the last 24&nbsp;hours pays one coin, and both together pay two. Or change coins at the counter. The packs are 10, 100, and 1000 coins.</p>
+        <h3>Who is white, and who is black?</h3>
+        <p>Player&nbsp;1 is the bottom side when the field is vertical, and the left side when it is horizontal. Player&nbsp;1 is white in light appearance and black in dark appearance. Switching the system appearance swaps the colors. The players stay where they are.</p>
+        <h3>How do I steer?</h3>
+        <p>Touch steers the platform on the player's side. In 2&nbsp;Player mode, each finger keeps the side of the first square it touches. Players can also use WASD or arrow keys, the mouse or touchpad, game controllers or TV&nbsp;remotes.</p>
+        <h3>How does a match end?</h3>
+        <p>Blockade: a platform is cut off from its ball. Dominance: a side is left with fewer than 50&nbsp;squares. Timeout: the 3-minute clock reaches zero, and the side with more squares wins. Equal squares is a draw.</p>
+        <h3>How do I pause?</h3>
+        <p>Use the on-screen menu button, Escape, Space, or the controller Menu button. Exit on the pause menu returns to the main menu and does not name a winner.</p>
+        <h3>Where do scores go?</h3>
+        <p>Scores on the main menu shows 1&nbsp;Player and 2&nbsp;Players records. History stays on the device and syncs through your private iCloud database.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="policy">
+      <h2>Privacy Policy</h2>
+      <p>Dualoid does not collect data.</p>
+      <p>Match history syncs only to your private iCloud database. The developer cannot read that database. If iCloud cannot load, the same scores stay on the device.</p>
+      <p>Your coin balance stays in iCloud Keychain.</p>
+      <p>There is no account, no analytics, and no advertising. Apple processes a coin purchase. Dualoid does not receive card data.</p>
+      <p>Terms of Use are <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard license</a>.</p>
+    </section>
+
+    <footer>
+      <nav>
+        <a href="#top">Top</a>
+        <a href="#download">Download</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <p>Dualoid™&nbsp;&nbsp;© 2026 DnV1eX&nbsp;&nbsp;All rights reserved</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const svg = document.getElementById("field");
+      const ns = "http://www.w3.org/2000/svg";
+      const appearance = window.matchMedia("(prefers-color-scheme: dark)");
+      const whiteCenter = 1;
+      const whiteCorner = 0.78;
+      const blackCenter = 0.22;
+      const blackCorner = 0;
+      let lastKey = "";
+      let frame = 0;
+
+      function draw() {
+        const cell = parseFloat(getComputedStyle(document.body).fontSize);
+        const width = document.documentElement.clientWidth;
+        const height = document.documentElement.clientHeight;
+        if (!(cell > 0) || width < 1 || height < 1) return;
+        const dark = appearance.matches;
+        const key = cell + "x" + width + "x" + height + "x" + (dark ? "d" : "l");
+        if (key === lastKey) return;
+        lastKey = key;
+        const cols = Math.ceil(width / cell);
+        const rows = Math.ceil(height / cell);
+        const cx = width / 2;
+        const cy = height / 2;
+        const radius = Math.max(width, height) / 2;
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+        svg.replaceChildren();
+        const fragment = document.createDocumentFragment();
+        for (let row = 0; row < rows; row++) {
+          const top = row * cell;
+          const bottom = top + cell;
+          const dy = Math.max(Math.abs(top - cy), Math.abs(bottom - cy));
+          for (let column = 0; column < cols; column++) {
+            const left = column * cell;
+            const right = left + cell;
+            const dx = Math.max(Math.abs(left - cx), Math.abs(right - cx));
+            const t = Math.min(1, Math.hypot(dx, dy) / radius);
+            const shade = dark
+              ? blackCenter + (blackCorner - blackCenter) * t
+              : whiteCenter + (whiteCorner - whiteCenter) * t;
+            const channel = Math.round(Math.min(1, Math.max(0, shade)) * 255);
+            const rect = document.createElementNS(ns, "rect");
+            rect.setAttribute("x", left);
+            rect.setAttribute("y", top);
+            rect.setAttribute("width", cell);
+            rect.setAttribute("height", cell);
+            rect.setAttribute("fill", "rgb(" + channel + "," + channel + "," + channel + ")");
+            fragment.appendChild(rect);
+          }
+        }
+        svg.appendChild(fragment);
+      }
+
+      function schedule() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(draw);
+      }
+
+      appearance.addEventListener("change", function () {
+        lastKey = "";
+        schedule();
+      });
+      window.addEventListener("resize", schedule);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", schedule);
+      draw();
+    }());
+  </script>
+</body>
+</html>
