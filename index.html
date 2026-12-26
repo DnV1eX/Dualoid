@@ -10,18 +10,26 @@
     :root {
       color-scheme: light dark;
       --ink: #000;
+      --paper: #fff;
       --corner: #c7c7c7;
+      --selected-fill: rgba(0, 0, 0, 0.94);
+      --selected-ink: #fff;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
         --ink: #fff;
+        --paper: #000;
         --corner: #000;
+        --selected-fill: rgba(255, 255, 255, 0.94);
+        --selected-ink: #000;
       }
     }
 
     html {
       background: var(--corner);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
@@ -31,14 +39,19 @@
       font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
       font-size: 16px;
       line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     #field {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       z-index: 0;
       width: 100%;
       height: 100%;
+      width: 100lvw;
+      height: 100lvh;
       pointer-events: none;
       shape-rendering: crispEdges;
     }
@@ -88,18 +101,68 @@
 
     .copy p,
     .faq p,
-    .policy p {
+    .policy p,
+    .feedback p {
       margin: 0 0 1rem;
     }
 
-    .policy {
+    .policy,
+    .feedback {
       margin-top: 3rem;
     }
 
     .copy p:last-child,
     .faq p:last-child,
-    .policy p:last-child {
+    .policy p:last-child,
+    .feedback p:last-child {
       margin-bottom: 0;
+    }
+
+    .compose {
+      --send-height: 2.5rem;
+      --send-radius: calc(var(--send-height) / 2);
+      display: flex;
+      align-items: end;
+      gap: 0.75rem;
+      margin: 0 0 calc(1rem + 1.5em);
+    }
+
+    .compose textarea,
+    .compose button {
+      appearance: none;
+      box-sizing: border-box;
+      margin: 0;
+      border-radius: var(--send-radius);
+      font: inherit;
+    }
+
+    .compose textarea {
+      flex: 1 1 16rem;
+      min-width: 0;
+      min-height: 6.5rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .compose textarea::placeholder {
+      color: #8e8e93;
+    }
+
+    .compose button {
+      align-self: end;
+      height: var(--send-height);
+      padding: 0 1.15rem;
+      border: 2px solid var(--ink);
+      background: var(--selected-fill);
+      color: var(--selected-ink);
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
     h2 {
@@ -184,28 +247,38 @@
       margin: 0.75rem 0 0;
     }
 
-    @media (max-width: 60rem) {
+    @media (max-width: 40rem) {
       .split {
         grid-template-columns: 1fr;
       }
 
-      #about .shot {
+      .shot {
         order: -1;
+      }
+
+      .compose {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .compose textarea {
+        flex: none;
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <svg id="field" aria-hidden="true"></svg>
+  <svg id="field" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="page">
     <header id="top">
       <h1><img class="logo" src="logo.png" alt="Dualoid"></h1>
     </header>
 
-    <section id="download" class="split">
+    <section class="split">
       <video class="media" src="web-preview.mp4" autoplay muted loop playsinline controls aria-label="A recorded Dualoid match"></video>
       <div class="download">
-        <h2>Download</h2>
+        <h2 id="download">Download</h2>
         <p class="product">Dualoid™ 1.0</p>
         <p class="tagline">Arcade Territory Duel</p>
         <div class="offer">
@@ -215,7 +288,7 @@
               <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="244" height="82">
             </picture>
           </a>
-          <p class="free">Free. No ads.</p>
+          <p class="free">Free. No&nbsp;ads.</p>
         </div>
         <ul class="platforms">
           <li><strong>iPhone</strong><span>Requires iOS&nbsp;15.6 or later.</span></li>
@@ -226,9 +299,9 @@
       </div>
     </section>
 
-    <section id="about" class="split">
+    <section class="split">
       <div class="copy">
-        <h2>About</h2>
+        <h2 id="about">About</h2>
         <p>One field, two sides. White and black. Light and dark. Good and evil. Each side is out to take it all.</p>
         <p>Dualoid is a new, gripping duel for territory. Your ball knocks the field's squares out. The other ball puts them back. Block, dominate, or be ahead when time runs out.</p>
         <p>Play a bot, share the screen with a friend, or just zone out in the hypnotic screensaver.</p>
@@ -239,10 +312,10 @@
       <img class="media shot" src="web-menu.png" width="500" height="1000" alt="Main menu over a match in progress">
     </section>
 
-    <section id="faq" class="split">
+    <section class="split">
       <img class="media" src="web-rules.png" width="500" height="1000" alt="Rules over a match in progress">
       <div class="faq">
-        <h2>FAQ</h2>
+        <h2 id="faq">FAQ</h2>
         <h3>Do I need an account?</h3>
         <p>No. There is no sign-in.</p>
         <h3>Can I play with someone else?</h3>
@@ -268,13 +341,24 @@
       </div>
     </section>
 
-    <section id="privacy" class="policy">
-      <h2>Privacy Policy</h2>
+    <section class="policy">
+      <h2 id="privacy">Privacy Policy</h2>
       <p>Dualoid does not collect data.</p>
       <p>Match history syncs only to your private iCloud database. The developer cannot read that database. If iCloud cannot load, the same scores stay on the device.</p>
       <p>Your coin balance stays in iCloud Keychain.</p>
       <p>There is no account, no analytics, and no advertising. Apple processes a coin purchase. Dualoid does not receive card data.</p>
-      <p>Terms of Use are <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard license</a>.</p>
+      <p>Terms of Use are <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's&nbsp;standard&nbsp;license</a>.</p>
+    </section>
+
+    <section class="feedback">
+      <h2 id="feedback">Feedback</h2>
+      <form id="feedback-form" action="mailto:dualoid@dnv1ex.com" method="post" enctype="text/plain">
+        <div class="compose">
+          <textarea name="body" rows="4" placeholder="Share an idea, report an issue, get help, or reach out about anything else." aria-label="Share an idea, report an issue, get help, or reach out about anything else."></textarea>
+          <button type="submit">Send email</button>
+        </div>
+        <p>Enjoy Dualoid! In-game coin change is optional, but always appreciated.</p>
+      </form>
     </section>
 
     <footer>
@@ -285,7 +369,7 @@
         <a href="#faq">FAQ</a>
         <a href="#privacy">Privacy</a>
       </nav>
-      <p>Dualoid™&nbsp;&nbsp;© 2026 DnV1eX&nbsp;&nbsp;All rights reserved</p>
+      <p>Dualoid™ &nbsp;©&nbsp;2026&nbsp;<a href="http://dnv1ex.com">DnV1eX</a> &nbsp;All&nbsp;rights&nbsp;reserved</p>
     </footer>
   </div>
   <script>
@@ -302,8 +386,8 @@
 
       function draw() {
         const cell = parseFloat(getComputedStyle(document.body).fontSize);
-        const width = document.documentElement.clientWidth;
-        const height = document.documentElement.clientHeight;
+        const width = svg.clientWidth;
+        const height = svg.clientHeight;
         if (!(cell > 0) || width < 1 || height < 1) return;
         const dark = appearance.matches;
         const key = cell + "x" + width + "x" + height + "x" + (dark ? "d" : "l");
@@ -313,7 +397,7 @@
         const rows = Math.ceil(height / cell);
         const cx = width / 2;
         const cy = height / 2;
-        const radius = Math.max(width, height) / 2;
+        const radius = Math.hypot(cx, cy);
         svg.setAttribute("viewBox", "0 0 " + width + " " + height);
         svg.replaceChildren();
         const fragment = document.createDocumentFragment();
@@ -354,6 +438,18 @@
       window.addEventListener("resize", schedule);
       if (window.visualViewport) window.visualViewport.addEventListener("resize", schedule);
       draw();
+    }());
+
+    (function () {
+      const form = document.getElementById("feedback-form");
+      const field = form.querySelector("textarea");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const hash = location.hash ? "/" + location.hash : "";
+        const subject = encodeURIComponent("Feedback from " + location.host + hash);
+        const body = encodeURIComponent(field.value.trim());
+        window.location.href = "mailto:dualoid@dnv1ex.com?subject=" + subject + "&body=" + body;
+      });
     }());
   </script>
 </body>
